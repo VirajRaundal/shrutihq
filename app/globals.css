@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+:root {
+  --bg-paper: #F7F5F0;
+  --bg-surface: #EFECE4;
+  --ink-primary: #141414;
+  --ink-secondary: #5C5852;
+  --border-hairline: #DDD8CE;
+  --accent-gully: #A63D2F;
+  --bg-obsidian: #0B0B0C;
+  --bg-obsidian-surface: #141416;
+  --ink-chalk: #F2EFE9;
+  --ink-chalk-muted: #9A958C;
+  --border-obsidian: #262523;
+  --accent-drip: #C8B282;
+}
+
+@theme inline {
+  /* Typography */
+  --font-serif: var(--font-serif), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Editorial Paper Palette */
+  --color-paper: var(--bg-paper);
+  --color-surface: var(--bg-surface);
+  --color-ink: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-hairline: var(--border-hairline);
+  --color-accent-gully: var(--accent-gully);
+
+  /* Obsidian Pitch Palette */
+  --color-obsidian: var(--bg-obsidian);
+  --color-obsidian-surface: var(--bg-obsidian-surface);
+  --color-chalk: var(--ink-chalk);
+  --color-chalk-muted: var(--ink-chalk-muted);
+  --color-obsidian-border: var(--border-obsidian);
+  --color-accent-drip: var(--accent-drip);
+
+  /* Subtle Architectural Radii (default 0px, max 2px) */
+  --radius-none: 0px;
+  --radius-hair: 2px;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-paper);
+  color: var(--ink-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: var(--bg-paper);
+  color: var(--ink-primary);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+::selection {
+  background-color: var(--ink-primary);
+  color: var(--bg-paper);
+}
+
+/* Ensure crisp hairline rules across DPRs */
+.hairline-t {
+  border-top: 1px solid var(--border-hairline);
+}
+
+.hairline-b {
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.hairline-box {
+  border: 1px solid var(--border-hairline);
+}
+
+.obsidian-hairline-t {
+  border-top: 1px solid var(--border-obsidian);
+}
+
+.obsidian-hairline-b {
+  border-bottom: 1px solid var(--border-obsidian);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
